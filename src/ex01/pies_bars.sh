@@ -1,0 +1,1 @@
+termgraph data.csv --color red green blue yellow cyan
