@@ -1,5 +1,5 @@
 # python3 ./ex00/venv.py
-# source ~/Claritsh/bin/activate
+# source venv/bin/activate
 
 # Импорт модуля os
 import os

@@ -1,36 +1,56 @@
-# Принимать аргументы: sys.argv[1] — тикер, sys.argv[2] — поле таблицы
-# Формировать URL: https://finance.yahoo.com/quote/{тикер}/financials
-# Скачать страницу (requests.get)
-# Распарсить через BeautifulSoup
-# Найти таблицу/строку с нужным полем
-# Извлечь значения (обычно 5 колонок)
-# Вывести кортеж: ('Total Revenue', '134,249,000', '125,843,000', ...)
-# Добавить time.sleep(5) перед запросом
+#!/usr/bin/env python3
 
 import sys
 import time
 import requests
 from bs4 import BeautifulSoup
 
+def parser(ticker, field_name):
+    ticker = ticker.upper()
+    url = f'https://finance.yahoo.com/quote/{ticker}/financials'
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-US,en;q=0.5",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Connection": "keep-alive",
+    }
+
+    response = requests.get(url, headers=headers)
+    if response.status_code != 200:
+        raise Exception(f'Ошибка: {response.status_code}')
+
+    soup = BeautifulSoup(response.text, 'html.parser')
+
+    text_element = soup.find(string=field_name)
+    if not text_element:
+        raise Exception(f'Ошибка: название поля "{field_name}" не найдено')
+
+    row = text_element.find_parent('div', class_='row')
+    if not row:
+        raise Exception('Не найдена строка таблицы')
+
+    values = []
+    cells = row.find_all('div', class_='column')
+    for cell in cells:
+        value = cell.get_text(strip=True)
+        values.append(value)
+
+    return tuple(values)
+
+
 def main():
     if len(sys.argv) != 3:
-        print("Ошибка: нужно два аргумента: тикер и название поля")
-        sys.exit(1)
-    
+        raise Exception('Неверное количество входных данных')
+
     ticker = sys.argv[1]
     field_name = sys.argv[2]
-    
-    url = f"https://finance.yahoo.com/quote/{ticker}/financials?p={ticker}"
-    
+
     time.sleep(5)
-    
-    response = requests.get(url)
-    html_text = response.text
-    
-    soup = BeautifulSoup(html_text, 'html.parser')
-    element = soup.find('div', class_='some-class')
-    # Дальше нужно найти реальные классы на странице
-    # и извлечь нужные данные
+
+    result = parser(ticker, field_name)
+    print(result)
 
 if __name__ == '__main__':
     main()
+# ./financial.py 'MSFT' 'Total Revenue'
