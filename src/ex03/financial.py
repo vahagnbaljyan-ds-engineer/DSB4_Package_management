@@ -40,7 +40,7 @@ def parser(ticker, field_name):
     if len(cells) < 5:
         raise Exception(f'Найдено только {len(cells)} значений, ожидается 5')
     
-    выделяем только цифры начиная со второй строки (первая строка это Total Revenue) 
+    # выделяем только цифры начиная со второй строки (первая строка это Total Revenue) 
     values = [cell.get_text(strip=True) for cell in cells[:5]]
     
     # возвращаем Total Revenue и цифры
@@ -61,4 +61,4 @@ def main():
 if __name__ == '__main__':
     main()
 
-    # ./financial.py 'MSFT' 'Total Revenue'
+    # ./ex03/financial.py 'MSFT' 'Total Revenue'
