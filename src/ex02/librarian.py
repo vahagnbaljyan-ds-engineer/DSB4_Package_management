@@ -1,6 +1,4 @@
-# python3 ex02/librarian.py
-# source ~/Claritsh/bin/activate
-# deactivate
+#!/usr/bin/env python3
 
 import os
 import subprocess
@@ -23,4 +21,4 @@ else:
     print("Ошибка: активируй окружение Claritsh")
     exit(1)
 
-
+# ./ex02/librarian.py

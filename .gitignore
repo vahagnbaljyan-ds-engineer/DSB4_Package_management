@@ -1,7 +1,0 @@
-*
-!*.py
-!*.sh
-!*.csv
-!.gitignore
-!.gitattributes
-!*/

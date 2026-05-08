@@ -1,5 +1,4 @@
-# python3 ./ex00/venv.py
-# source venv/bin/activate
+#!/usr/bin/env python3
 
 # Импорт модуля os
 import os
@@ -16,3 +15,6 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+# ./ex00/venv.py
+# source venv/bin/activate
