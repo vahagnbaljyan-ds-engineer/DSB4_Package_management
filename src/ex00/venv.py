@@ -17,4 +17,4 @@ if __name__ == '__main__':
     main()
 
 # ./ex00/venv.py
-# source venv/bin/activate
+# source ~/DSB4_Package_management.ID_1577671-1/src/ex00/claritsh/bin/activate
