@@ -3,28 +3,27 @@
 import os
 import subprocess
 
-venv_path = os.environ.get('VIRTUAL_ENV')
-
-if venv_path == "/home/vahagn/DSB4_Package_management.ID_1577671-1/src/ex00/claritsh":
-    # Создаём requirements.txt с именами библиотек
+def main():
+    venv_path = os.environ.get('VIRTUAL_ENV')
+    
+    if not venv_path or not venv_path.endswith('claritsh'):
+        raise Exception("Ошибка: активируй окружение claritsh")
+    
     with open('ex02/requirements.txt', 'w') as f:
         f.write('beautifulsoup4\n')
         f.write('pytest\n')
     
-    # Устанавливаем библиотеки
     subprocess.run(["pip", "install", "-r", "ex02/requirements.txt"])
     
-    # Получаем список всех установленных пакетов
     result = subprocess.run(["pip", "freeze"], capture_output=True, text=True)
+    packages = result.stdout
     
-    # Выводим в терминал
-    print(result.stdout)
+    print(packages)
     
-    # Перезаписываем requirements.txt полным списком
     with open('ex02/requirements.txt', 'w') as f:
-        f.write(result.stdout)
-else:
-    print("Ошибка: активируй окружение claritsh")
-    exit(1)
+        f.write(packages)
+
+if __name__ == '__main__':
+    main()
 
 # ./ex02/librarian.py

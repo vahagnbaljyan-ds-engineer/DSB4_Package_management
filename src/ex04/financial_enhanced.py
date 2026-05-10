@@ -59,3 +59,9 @@ def main():
     
 if __name__ == '__main__':
     main()
+
+# python3 -m cProfile -s tottime ex04/financial_enhanced.py 'MSFT' 'Total Revenue' > ex04/profiling-http.txt
+# python3 -m cProfile -s ncalls ex04/financial_enhanced.py 'MSFT' 'Total Revenue' > ex04/profiling-ncalls.txt
+
+# python3 -m cProfile -o ex04/profile_output.prof ex04/financial_enhanced.py 'MSFT' 'Total Revenue'
+# python3 -c "import pstats; p = pstats.Stats('ex04/profile_output.prof'); p.sort_stats('cumulative').print_stats(5)" > ex04/pstats-cumulative.txt

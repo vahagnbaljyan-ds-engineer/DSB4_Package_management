@@ -9,7 +9,7 @@ echo ""
 
 echo "2. Запуск librarian.py (установка через requirements.txt одной командой):"
 cd ~/DSB4_Package_management.ID_1577671-1/src
-python3 ex02/librarian.py
+./ex02/librarian.py
 echo ""
 
 echo "3. Проверка, что beautifulsoup4 и pytest установлены:"
